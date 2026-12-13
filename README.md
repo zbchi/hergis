@@ -4,9 +4,12 @@
 
 如果你刚加入项目，不要先从产品需求文档或代码开始。请先阅读：
 
-1. [项目开发执行计划](DEVELOPMENT_PLAN.md)：当前阶段、团队分工、任务编号、依赖关系和完成标准。
-2. [项目总设计需求](docs/PROJECT_SPEC.md)：项目要解决什么问题，以及不能违反的产品原则。
-3. [待确认问题](docs/OPEN_QUESTIONS.md)：当前还没有确定或没有验证的问题。
+1. [项目上下文](docs/PROJECT_CONTEXT.md)：当前代码实际状态、系统架构、关键流程、数据与模型配置、已知限制。
+2. [项目开发执行计划](DEVELOPMENT_PLAN.md)：当前阶段、团队分工、任务编号、依赖关系和完成标准。
+3. [项目总设计需求](docs/PROJECT_SPEC.md)：项目要解决什么问题，以及不能违反的产品原则。
+4. [待确认问题](docs/OPEN_QUESTIONS.md)：当前还没有确定或没有验证的问题。
+
+使用 AI 助手开发时，同时阅读 [CLAUDE.md](CLAUDE.md) 中的命令、约定和部署注意事项。
 
 当前运行方式（2026-12-01）：Go 后端在本地分派风险研判、紧急止损、证据整理、知识查询和报告任务，直接调用 DeepSeek 等兼容模型接口。知识库使用仓库内公共 Markdown；不再依赖华为 AgentArts、云端工作流或临时隧道。启动和配置以 [backend/README.md](backend/README.md) 为准。
 
@@ -46,6 +49,7 @@ Hergis 是一个面向个人用户和组织机构的通用型智能反诈 Agent 
 | 文档 | 用途 |
 | --- | --- |
 | [PROJECT_SPEC.md](docs/PROJECT_SPEC.md) | 项目总设计需求基线，所有后续工作优先依据本文件 |
+| [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) | 当前代码状态、架构、关键流程、数据模型和已知限制 |
 | [MULTIMODAL_UPLOAD.md](docs/MULTIMODAL_UPLOAD.md) | 图片视觉解析、录音转写和上传体验改造说明 |
 | [PRD.md](docs/PRD.md) | 具备唯一编号的详细功能需求和验收标准 |
 | [BUSINESS_FLOW.md](docs/BUSINESS_FLOW.md) | 用户旅程、案件流程、追问、核验、干预和异常流程 |
@@ -58,6 +62,7 @@ Hergis 是一个面向个人用户和组织机构的通用型智能反诈 Agent 
 | [API_CONTRACT.md](docs/API_CONTRACT.md) | 前端、Go 后端和模型服务之间的公共接口契约 |
 | [backend/README.md](backend/README.md) | Go 后端启动、配置和接口调用说明 |
 | [frontend/README.md](frontend/README.md) | 前端页面启动和联调说明 |
+| [CLAUDE.md](CLAUDE.md) | AI 助手开发约定、命令、代码地图和部署注意事项 |
 
 ## 当前项目状态
 
@@ -66,7 +71,8 @@ Hergis 是一个面向个人用户和组织机构的通用型智能反诈 Agent 
 - 产品版本：v0.2-local-agents。
 - 当前已完成：Go 服务、`/healthz`、兼容接口 `/api/chat`、案件及消息流接口、案件时间线、证据保存、本地七篇资料检索和模拟模型回归测试。
 - 当前已完成：前端案件列表、调查对话、风险摘要和基础响应式工作台。
-- 下一步：填写文本模型密钥，验证真实模型质量；按需配置视觉、语音模型并完善报告页面。
+- 当前已完成：图片视觉解析（失败回退本机 OCR）、录音转 WAV 分段识别、多选/拖拽/粘贴上传和上传进度；2026-12-13 已部署。
+- 下一步：用真实中文截图和录音做质量评估；按需完善报告页面、录音留存和前端自动化测试。
 
 ## 后续开发约束
 

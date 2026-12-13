@@ -59,6 +59,66 @@ sudo journalctl -u hergis.service -n 50 --no-pager
 
 配置模型：编辑 /etc/hergis/.env，之后重启 hergis.service。不要把文件内容粘贴到日志或前端。文件被原样迁移，API供应商不会自动更换。HTTP演示地址不支持浏览器麦克风录制；上传已录好的音频不受浏览器安全上下文限制，但仍需要语音模型配置。
 
+## 升级与回滚
+
+已有部署不要重复执行 `install.sh`；它检测到现有配置、数据或服务会直接停止。升级使用 release 目录原子切换，配置和数据不随发布包覆盖。
+
+在开发机或服务器上构建静态二进制：
+
+```bash
+cd backend
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o hergis-server ./cmd/server
+```
+
+在服务器上创建新 release：
+
+```bash
+umask 077
+previous=$(readlink -f /opt/hergis/current)
+release_dir=$(mktemp -d /opt/hergis/releases/release.XXXXXX)
+install -d -m 0755 "$release_dir/backend"
+install -m 0755 /tmp/hergis-server "$release_dir/backend/hergis-server"
+cp -a /实际源码/frontend /实际源码/knowledge_base "$release_dir/"
+chmod 0755 "$release_dir"
+find "$release_dir/frontend" "$release_dir/knowledge_base" -type d -exec chmod 0755 {} +
+find "$release_dir/frontend" "$release_dir/knowledge_base" -type f -exec chmod 0644 {} +
+
+next_link="/opt/hergis/current-$(basename "$release_dir")"
+ln -s "$release_dir" "$next_link"
+mv -Tf "$next_link" /opt/hergis/current
+systemctl restart hergis.service
+curl --noproxy '*' -fsS --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8082/healthz
+```
+
+健康检查失败时切回上一版本：
+
+```bash
+ln -s "$previous" "$next_link"
+mv -Tf "$next_link" /opt/hergis/current
+systemctl restart hergis.service
+```
+
+升级后确认：
+
+```bash
+curl http://实际访问IP/healthz
+systemctl is-active hergis.service nginx
+journalctl -u hergis.service -n 30 --no-pager
+```
+
+`/healthz` 中 `model_configured`、`audio_configured`、`evidence_analysis_configured` 应为 `true`，`knowledge_documents` 应为 `7`。
+
+### 备份与密钥轮换
+
+- JSON 模式备份 `/var/lib/hergis/accounts.json`、`cases.json` 和 `uploads/`；MySQL 模式另做数据库备份。
+- 轮换模型密钥：编辑 `/etc/hergis/.env`，保持 `chmod 600`，重启 `hergis.service`，再检查 `/healthz`。
+- 不要把 `.env`、账号文件、案件文件放进发布包、网页目录或 Git。
+- 升级前建议记录 `readlink -f /opt/hergis/current`，保留旧 release 目录，便于回滚。
+
+### 麦克风与 HTTPS
+
+浏览器只在安全上下文（HTTPS 或 localhost）允许 `getUserMedia`。当前 HTTP IP 演示环境可以用“选择音频”上传已录好的文件，但“录音”按钮会提示不支持；正式演示录音需要配置域名和 HTTPS，并把 `/etc/hergis/server.env` 的 `SHIELDAGENT_SECURE_COOKIES` 设为 `true`。
+
 ## 案件身份
 
 登录页使用现有绿色配色，首次访问先创建账号。当前仅启用用户名和密码认证，无需邮件或Redis配置。账号与会话文件在 `/var/lib/hergis/accounts.json`；备份时应与案件及uploads一并保存。退出会撤销当前会话；重新登录同一账号可继续访问原调查。
