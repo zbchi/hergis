@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#183e35" />
+    <meta name="description" content="Hergis 反诈调查助手。梳理可疑信息、核对风险线索，一起找到安全的下一步。" />
+    <title>Hergis · 反诈调查工作台</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=hergis-8" />
+    <link rel="stylesheet" href="./workspace.css?v=hergis-8" />
+  </head>
+  <body>
+    <div id="session-loading" class="session-loading" role="status"><span class="brand-mark" aria-hidden="true">H</span><p id="session-loading-message">正在打开你的调查工作台…</p><a href="./login.html">返回登录</a></div>
+    <main class="app-shell" hidden>
+      <aside class="case-sidebar" aria-label="案件导航">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">H</div>
+          <div>
+            <h1>Hergis<span class="brand-period">.</span></h1>
+            <p>你的反诈调查助手</p>
+          </div>
+        </div>
+
+        <button class="new-case-button" id="new-case-button" type="button">
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <span>新建调查</span>
+        </button>
+
+        <div class="sidebar-workspace"><span class="workspace-icon" aria-hidden="true">◈</span>调查工作台<span class="workspace-indicator" aria-hidden="true"></span></div>
+        <p class="sidebar-section-label">最近调查 <span>RECENT</span></p>
+        <nav class="case-list" id="case-list" aria-label="最近调查">
+          <p class="panel-placeholder">正在加载案件……</p>
+        </nav>
+
+        <div class="sidebar-safety">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.6 3.1 7.8 7.5 10 4.4-2.2 7.5-5.4 7.5-10V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+          <p>多一次核实，少一分风险</p>
+          <span>请勿提供密码、验证码等敏感信息。</span>
+        </div>
+        <div class="sidebar-footer">
+          <span class="footer-avatar" id="sidebar-user-initial" aria-hidden="true">H</span>
+          <div><strong id="sidebar-user-name">Hergis</strong><span>我的调查工作台</span></div>
+          <button id="logout-button" class="logout-button" type="button" title="退出登录">退出 ↗</button>
+        </div>
+      </aside>
+
+      <section class="main-content">
+        <header class="topbar">
+          <div class="conversation-heading">
+            <p class="topbar-eyebrow">工作空间 <span aria-hidden="true">/</span> 反诈调查</p>
+            <div class="title-row">
+              <h2 id="case-title">新建调查</h2>
+              <button class="edit-title-button" id="edit-title-button" type="button" title="编辑案件名称" disabled>重命名</button>
+              <form class="title-edit-form" id="title-edit-form" hidden>
+                <input id="title-input" maxlength="120" aria-label="案件名称" required />
+                <button type="submit">保存</button>
+                <button type="button" id="cancel-title-edit">取消</button>
+              </form>
+            </div>
+            <p id="case-meta">从一条可疑信息，开始一次认真核实</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="service-status" id="service-status" aria-live="polite">
+              <span class="status-dot"></span>
+              <span>正在检查服务</span>
+            </div>
+            <button class="ghost-button" id="clear-button" type="button" title="清空当前对话视图">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.8 7.1M4 4v6h6"/></svg>清空视图
+            </button>
+          </div>
+        </header>
+
+        <section class="workspace" aria-label="反诈调查工作台">
+          <section class="chat-card" aria-label="反诈调查对话">
+            <nav class="view-tabs" role="tablist" aria-label="调查视图">
+              <button id="tab-conversation" class="view-tab active" type="button" role="tab" aria-selected="true" aria-controls="view-conversation" data-view="conversation"><span aria-hidden="true">◌</span>对话</button>
+              <button id="tab-chain" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="view-chain" tabindex="-1" data-view="chain"><span aria-hidden="true">⌘</span>案件链路<span id="chain-count" class="tab-count">0</span></button>
+              <button id="tab-report" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="view-report" tabindex="-1" data-view="report"><span aria-hidden="true">▤</span>调查报告</button>
+              <span class="view-tabs-note">从线索，到下一步</span>
+            </nav>
+            <div id="view-conversation" class="conversation-view" role="tabpanel" aria-labelledby="tab-conversation">
+            <div class="chat-toolbar"><span><span class="assistant-dot" aria-hidden="true"></span>Hergis 助手</span><span>先核实，再行动</span></div>
+            <div class="messages" id="messages" aria-live="polite">
+              <div class="welcome-message" id="welcome-message">
+                <div class="assistant-avatar" aria-hidden="true">H<span class="avatar-spark">✳</span></div>
+                <div class="welcome-copy">
+                  <p class="welcome-kicker">YOUR SAFETY, A LITTLE CLEARER.</p>
+                  <h3>别急着相信，<br /><span>我们一起核实。</span></h3>
+                  <p class="welcome-description">无论是可疑的消息，还是拿不准的转账要求。<br class="desktop-break" />把情况告诉 Hergis，一起梳理线索，找到安全的下一步。</p>
+                  <div class="welcome-steps" aria-label="调查流程"><span><b>01</b>描述情况</span><i aria-hidden="true"></i><span><b>02</b>梳理线索</span><i aria-hidden="true"></i><span><b>03</b>行动建议</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="suggestions" aria-label="推荐问题">
+              <p class="suggestion-heading">不知道从哪里开始？<span>试试这些常见情况</span></p>
+              <button type="button" data-prompt="有人自称客服，让我下载一个App并提供短信验证码，这安全吗？">
+                <svg class="suggestion-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13v-2a7 7 0 0 1 14 0v2M5 11H3v6h4v-6H5Zm14 0h2v6h-4v-6h2ZM19 17v1a3 3 0 0 1-3 3h-3"/></svg>
+                <strong>这个客服靠谱吗？</strong>
+                <span>要求安装应用或提供验证码</span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" data-prompt="有人让我刷单，第一次返我20元，后来让我充值500元。">
+                <svg class="suggestion-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>
+                <strong>兼职要先垫钱？</strong>
+                <span>先返小额，再要求继续充值</span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" data-prompt="我已经给贷款中介转了5000元，对方还要我交3000元解冻费。">
+                <svg class="suggestion-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0ZM12 9v4M12 16.5v.5"/></svg>
+                <strong>已经转账怎么办？</strong>
+                <span>对方还在索要费用</span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <form class="composer" id="chat-form">
+              <textarea
+                id="message-input"
+                rows="2"
+                maxlength="2000"
+                placeholder="把让你不安的消息、聊天或转账要求告诉我……"
+                aria-label="描述你遇到的情况"
+                required
+              ></textarea>
+              <div class="composer-footer">
+                <div class="composer-tools">
+                  <button class="composer-tool" id="record-button" type="button" aria-pressed="false">录音</button>
+                  <button class="composer-tool" id="record-cancel-button" type="button" hidden>取消录音</button>
+                  <button class="composer-tool" id="audio-file-button" type="button">选择音频</button>
+                  <input id="audio-input" type="file" accept="audio/*,.flac,.m4a,.mp3,.mp4,.mpeg,.mpga,.oga,.ogg,.wav,.webm" hidden />
+                  <span id="character-count">0 / 2000</span>
+                </div>
+                <span class="voice-status" id="voice-status" role="status" aria-live="polite"></span>
+                <button class="send-button" id="send-button" type="submit" aria-label="发送分析" title="发送分析">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                </button>
+              </div>
+            </form>
+            <p class="composer-hint">请勿发送密码、验证码或完整银行卡号<span>Enter 发送 · Shift + Enter 换行</span></p>
+            </div>
+
+            <section id="view-chain" class="workspace-view chain-view" role="tabpanel" aria-labelledby="tab-chain" hidden>
+              <header class="view-intro">
+                <p class="view-kicker">FOLLOW THE EVIDENCE</p>
+                <div class="view-title-row"><h3>让每条线索，<span>有迹可循。</span></h3><span class="live-label"><i aria-hidden="true"></i>随调查更新</span></div>
+                <p>把零散信息连起来。点击节点，回到原话与材料。</p>
+              </header>
+              <div id="chain-stats" class="chain-stats"></div>
+              <div class="chain-legend"><span><i class="legend-solid"></i>用户陈述</span><span><i class="legend-dashed"></i>材料 / 待核实</span><small>按系统记录顺序排列，连线不代表因果</small></div>
+              <div class="chain-canvas" id="chain-canvas"><svg id="chain-connections" class="chain-connections" aria-hidden="true"></svg><div id="chain-nodes" class="chain-nodes"></div></div>
+              <section id="chain-open-questions" class="chain-questions" hidden><div class="section-heading-row"><h4>还差这些信息</h4><span>待你补充</span></div><div id="chain-question-list"></div></section>
+              <div class="view-bottom-note"><span aria-hidden="true">◇</span>用户陈述和材料内容均未经独立核验，可随时补充或更正。</div>
+            </section>
+
+            <section id="view-report" class="workspace-view report-view" role="tabpanel" aria-labelledby="tab-report" hidden>
+              <header class="view-intro"><p class="view-kicker">A CLEARER PICTURE</p><div class="view-title-row"><h3>把调查，<span>整理成一份记录。</span></h3></div><p>保留每一版结果，重要陈述与材料均可回溯。</p></header>
+              <div class="report-toolbar"><label for="report-version">报告版本 <select id="report-version" disabled><option>暂无报告</option></select></label><div><button id="generate-report" class="workspace-button primary" type="button">生成新版本</button><button id="print-report" class="workspace-button" type="button" disabled>打印 / 存为 PDF</button><button id="download-report" class="workspace-button" type="button" disabled>下载记录</button></div></div>
+              <p id="report-status" class="workspace-status" role="status" aria-live="polite"></p>
+              <article id="report-preview" class="report-paper"></article>
+            </section>
+          </section>
+
+          <aside class="insight-panel" aria-label="调查摘要">
+            <section id="source-inspector" class="source-inspector" aria-label="来源与依据" hidden><div class="section-heading-row"><h4>来源与依据</h4><button id="close-inspector" class="inspector-close" type="button" aria-label="关闭来源查看">×</button></div><div id="source-content"></div></section>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">INVESTIGATION NOTES</p>
+                <h3>调查摘要</h3>
+              </div>
+              <svg class="panel-heading-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg>
+            </div>
+            <div class="risk-card" id="risk-card">
+              <span class="risk-label"><span class="risk-state-dot" aria-hidden="true"></span>当前风险评估</span>
+              <strong id="risk-level">待确认</strong>
+              <p id="risk-hint">先了解情况，再做判断。开始对话后，这里会整理风险与线索。</p>
+            </div>
+            <section class="insight-section">
+              <h4>风险信号</h4>
+              <ul id="risk-signals" class="insight-list"><li class="muted-item">暂无记录</li></ul>
+            </section>
+            <section class="insight-section">
+              <h4>用户已陈述</h4>
+              <p class="section-note">以下陈述尚未经独立核验</p>
+              <ul id="confirmed-facts" class="insight-list"><li class="muted-item">暂无记录</li></ul>
+            </section>
+            <section class="insight-section">
+              <h4>待核实信息</h4>
+              <ul id="missing-information" class="insight-list"><li class="muted-item">暂无记录</li></ul>
+            </section>
+            <section class="urgent-notice" id="urgent-notice" hidden>
+              <h4>请立即止损</h4>
+              <ul>
+                <li>不要继续转账或提供验证码</li>
+                <li>不要安装可疑 App，保存聊天记录和转账凭证</li>
+                <li>通过官方渠道联系银行或支付平台</li>
+                <li>尽快联系当地公安机关</li>
+              </ul>
+            </section>
+            <section class="insight-section">
+              <div class="section-heading-row"><h4>止损与核实进度</h4><span id="action-progress-count" class="progress-count">0 / 0</span></div>
+              <div class="action-progress-track"><div id="action-progress-bar"></div></div>
+              <div id="action-checklist" class="action-checklist"><p class="muted-item">补充情况后，这里会显示可跟进的行动。</p></div>
+              <p id="action-status" class="section-note" role="status" aria-live="polite">完成情况由你勾选，不代表风险已经解除。</p>
+            </section>
+            <section class="insight-section" id="evidence-section">
+              <div class="section-heading-row">
+                <h4>调查材料</h4>
+                <label class="upload-button">
+                  上传
+                  <input id="evidence-input" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                </label>
+              </div>
+              <p class="evidence-privacy-note">支持图片（可多选、拖入或粘贴）、PDF、Word。图片优先由视觉模型解析，失败时改用本机 OCR；大图会先压缩。材料可能发送至已配置的模型，请先遮盖敏感信息。</p>
+              <ul id="evidence-list" class="insight-list"><li class="muted-item">暂无材料</li></ul>
+            </section>
+            <section class="insight-section">
+              <h4>调查时间线</h4>
+              <ol id="timeline-list" class="timeline-list"><li class="muted-item">暂无调查记录</li></ol>
+            </section>
+          </aside>
+        </section>
+
+        <footer class="footer-note">
+          Hergis 的分析仅作为安全提示，不替代公安机关、银行或专业机构的判断。
+        </footer>
+      </section>
+    </main>
+
+    <script src="./session.js?v=hergis-8"></script>
+    <script src="./workspace.js?v=hergis-8"></script>
+    <script src="./app.js?v=hergis-9"></script>
+  </body>
+</html>

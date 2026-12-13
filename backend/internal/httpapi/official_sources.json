@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "law-anti-telecom-fraud-2022",
+    "title": "中华人民共和国反电信网络诈骗法",
+    "publisher": "宁夏回族自治区通信管理局（转载法律全文）",
+    "published_at": "2022-12-01",
+    "url": "https://nxca.miit.gov.cn/ztzl/ffzldxwlzp/art/2022/art_6985069057e24505af500a44aec108a5.html",
+    "topics": ["law", "general"]
+  },
+  {
+    "source_id": "customer-service-refund-2025",
+    "title": "“客服”主动来电退款？小心是诈骗陷阱！",
+    "publisher": "广州市公安局花都分局",
+    "published_at": "2025-12-25",
+    "url": "https://www.huadu.gov.cn/zmhd/zsk/ga/content/post_10570403.html",
+    "topics": ["customer_service"]
+  },
+  {
+    "source_id": "brush-order-miit-2026",
+    "title": "“足不出户”“轻松赚钱”？小心刷单返利陷阱！",
+    "publisher": "福建省通信管理局",
+    "published_at": "2026-07-28",
+    "url": "https://fjca.miit.gov.cn/ztzl/fzzt/art/2026/art_ae26ef9cf2924c15a6208d7b38c78d33.html",
+    "topics": ["brush_order"]
+  },
+  {
+    "source_id": "handbook-2025",
+    "title": "防范电信网络诈骗宣传手册（2025版）",
+    "publisher": "公安部刑侦局、国家反诈中心（中国驻柬埔寨大使馆网站刊载）",
+    "published_at": "2025-06-18",
+    "url": "https://kh.china-embassy.gov.cn/tzgg/202507/P020250709379006017107.pdf",
+    "topics": ["general", "brush_order", "customer_service", "acquaintance", "gaming", "investment", "loan", "screen_sharing", "public_security"]
+  },
+  {
+    "source_id": "nfra-new-fraud-2024",
+    "title": "关于防范新型电信网络诈骗的风险提示",
+    "publisher": "国家金融监督管理总局金融消费者权益保护局",
+    "published_at": "2024-07-25",
+    "url": "https://app.www.gov.cn/govdata/gov/202407/25/517630/article.html",
+    "topics": ["general", "screen_sharing", "gaming", "investment", "payment"]
+  },
+  {
+    "source_id": "nfra-screen-sharing-2025",
+    "title": "关于加强防范共享屏幕下手机银行转账诈骗的风险提示",
+    "publisher": "四川金融监管局",
+    "published_at": "2025-04-02",
+    "url": "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203471",
+    "topics": ["screen_sharing", "emergency"]
+  },
+  {
+    "source_id": "loan-unfreeze-2023",
+    "title": "想贷款？先交解冻费！警惕网络贷款诈骗",
+    "publisher": "张家港市公安局",
+    "published_at": "2023-11-23",
+    "url": "https://www.zjg.gov.cn/zjgszwz/yjxx/202311/92af5aa18b6a45369e0eb1abdcc9acbe.shtml",
+    "topics": ["loan"]
+  }
+]

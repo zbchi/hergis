@@ -1,0 +1,23 @@
+[Unit]
+Description=Hergis investigation backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hergis
+Group=hergis
+WorkingDirectory=/etc/hergis
+EnvironmentFile=/etc/hergis/server.env
+ExecStart=/opt/hergis/current/backend/hergis-server
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hergis
+
+[Install]
+WantedBy=multi-user.target

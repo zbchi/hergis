@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183e35" />
+    <meta name="description" content="登录 Hergis，继续你的反诈调查。" />
+    <title>登录 · Hergis</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./login.css?v=hergis-6" />
+    <script src="./session.js?v=hergis-6" defer></script>
+    <script src="./login.js?v=hergis-6" defer></script>
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="brand-panel" aria-label="Hergis 反诈调查助手">
+        <a class="brand" href="./login.html" aria-label="Hergis 首页"><span class="brand-mark" aria-hidden="true">H</span><span>Hergis<span class="brand-period">.</span></span></a>
+        <div class="brand-content">
+          <p class="eyebrow"><span></span> YOUR SAFETY, A LITTLE CLEARER.</p>
+          <h1>别急着相信，<br /><em>我们一起核实。</em></h1>
+          <p class="brand-description">把让你不安的消息告诉 Hergis。<br />从一条线索开始，找到安全的下一步。</p>
+          <div class="investigation-preview" aria-hidden="true">
+            <div class="preview-heading"><span class="preview-dot"></span> 每一条线索，都有迹可循 <span>↗</span></div>
+            <div class="preview-line"><span class="preview-step">01</span><div><strong>留住线索</strong><span>记录可疑消息与原始材料</span></div><span class="preview-check">✓</span></div>
+            <div class="preview-line"><span class="preview-step">02</span><div><strong>一起核实</strong><span>梳理风险，回到事实与依据</span></div><span class="preview-check">✓</span></div>
+            <div class="preview-line"><span class="preview-step">03</span><div><strong>安心行动</strong><span>把下一步，整理成清晰的记录</span></div><span class="preview-arrow">↗</span></div>
+          </div>
+        </div>
+        <footer class="brand-footer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.6 3.1 7.8 7.5 10 4.4-2.2 7.5-5.4 7.5-10V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>安全，从多一次核实开始<span>HERGIS / INVESTIGATION</span></footer>
+      </section>
+      <section class="form-panel" aria-labelledby="auth-title">
+        <div class="form-topline"><span>你的反诈调查工作台</span><span class="tiny-spark" aria-hidden="true">✳</span></div>
+        <div class="auth-card">
+          <div class="form-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+          <p class="form-eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+          <h2 id="auth-title">欢迎回来<span>。</span></h2>
+          <p class="form-description" id="auth-description">登录后，继续你的调查与核实。</p>
+          <form id="auth-form">
+            <div class="field"><label for="username">用户名</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" title="3–32位英文字母、数字或下划线" placeholder="输入你的用户名" required /></div>
+            <div class="field"><label for="password">密码</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="输入你的密码" required /><button id="toggle-password" class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="field-hint" id="password-hint" hidden>至少8个字符，建议组合使用字母、数字与符号。</p></div>
+            <div class="field" id="confirm-field" hidden><label for="confirm-password">确认密码</label><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" maxlength="128" placeholder="再次输入密码" /></div>
+            <p class="auth-error" id="auth-error" role="alert" hidden></p>
+            <button class="auth-submit" id="auth-submit" type="submit"><span id="submit-label">登录工作台</span><span id="submit-arrow" aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-switch"><span id="switch-description">第一次使用 Hergis？</span><button id="switch-mode" type="button">创建账号 <span aria-hidden="true">↗</span></button></p>
+          <div class="form-divider"></div>
+          <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.6 3.1 7.8 7.5 10 4.4-2.2 7.5-5.4 7.5-10V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg><span>调查记录保存在你的账号中。<br />请勿在材料中提供密码、验证码等敏感信息。</span></p>
+        </div>
+        <footer class="form-footer"><span>多一次核实，少一分风险。</span><span>Hergis<span class="footer-period">.</span></span></footer>
+      </section>
+    </main>
+  </body>
+</html>
