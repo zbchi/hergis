@@ -49,6 +49,8 @@ sudo bash deploy/install.sh http://实际访问IP或域名
 
 ## 验证与运维
 
+可选的 PowerContext 本地 SQLite 长期记忆使用独立服务，安装与启用见 [案件长期记忆](../docs/CASE_MEMORY.md)。现有案件会在下次普通咨询时补建记忆，无需迁移原始消息。
+
 ```bash
 curl http://实际访问IP/healthz
 sudo systemctl status hergis.service nginx

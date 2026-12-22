@@ -1,0 +1,26 @@
+[Unit]
+Description=Hergis local PowerContext memory
+After=network.target
+
+[Service]
+Type=simple
+User=hergis
+Group=hergis
+StateDirectory=hergis-memory
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/hergis-memory
+EnvironmentFile=/etc/hergis/powercontext.env
+Environment=XDG_DATA_HOME=/var/lib/hergis-memory
+Environment=XDG_CACHE_HOME=/var/lib/hergis-memory/cache
+ExecStart=/opt/hergis/powercontext-venv/bin/powercontext server run --no-env-file
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hergis-memory
+
+[Install]
+WantedBy=multi-user.target

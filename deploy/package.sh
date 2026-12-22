@@ -19,15 +19,16 @@ else
   exit 1
 fi
 stage_dir=$(mktemp -d "$artifact_dir/stage.XXXXXX")
-mkdir -p "$stage_dir/hergis/backend" "$stage_dir/hergis/private" "$stage_dir/hergis/deploy"
+mkdir -p "$stage_dir/hergis/backend" "$stage_dir/hergis/private" "$stage_dir/hergis/deploy" "$stage_dir/hergis/docs"
 (
   cd "$repo_dir/backend"
   GOTOOLCHAIN=go1.25.0 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o "$stage_dir/hergis/backend/hergis-server" ./cmd/server
 )
 cp -a "$repo_dir/frontend" "$repo_dir/knowledge_base" "$stage_dir/hergis/"
+cp -p "$repo_dir/docs/CASE_MEMORY.md" "$stage_dir/hergis/docs/"
 cp -p "$repo_dir/backend/.env" "$stage_dir/hergis/private/backend.env"
 chmod 0600 "$stage_dir/hergis/private/backend.env"
-for name in install.sh hergis.service server.env.template nginx.conf.template README.md; do
+for name in install.sh hergis.service server.env.template nginx.conf.template README.md install-memory.sh hergis-memory.service powercontext.env.template powercontext-requirements.txt; do
   cp -p "$repo_dir/deploy/$name" "$stage_dir/hergis/deploy/"
 done
 if [[ -d "$repo_dir/backend/data" ]]; then

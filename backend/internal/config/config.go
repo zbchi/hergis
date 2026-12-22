@@ -11,6 +11,8 @@ type Config struct {
 	Addr             string
 	DataDir          string
 	MySQLDSN         string
+	MemoryURL        string
+	MemoryToken      string
 	CaseToolKey      string
 	CaseHandleSecret string
 	AudioModelKey    string
@@ -34,6 +36,8 @@ func Load() Config {
 		Addr:             getEnv("SHIELDAGENT_ADDR", ":8080"),
 		DataDir:          getEnv("SHIELDAGENT_DATA_DIR", "data"),
 		MySQLDSN:         os.Getenv("SHIELDAGENT_MYSQL_DSN"),
+		MemoryURL:        os.Getenv("SHIELDAGENT_MEMORY_URL"),
+		MemoryToken:      os.Getenv("SHIELDAGENT_MEMORY_TOKEN"),
 		CaseToolKey:      os.Getenv("SHIELDAGENT_CASE_TOOL_KEY"),
 		CaseHandleSecret: os.Getenv("SHIELDAGENT_CASE_HANDLE_SECRET"),
 		AudioModelKey:    getEnv("SHIELDAGENT_AUDIO_MODEL_KEY", os.Getenv("GROQ_API_KEY")),

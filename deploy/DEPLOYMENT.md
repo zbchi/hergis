@@ -63,3 +63,13 @@ systemctl restart hergis.service
 ```
 
 首次安装脚本不会覆盖现有部署，不要用它执行升级。不要公开模型配置、私钥或包含配置与案件的迁移归档。
+
+## 案件长期记忆（2026-12-19）
+
+当前运行版本：`/opt/hergis/releases/release.memory.JXcnsv`；更新前版本：`/opt/hergis/releases/release.pxutJr`。服务器源码同步在 `/root/hergis-source-20261202`，本地工作副本为 `/home/zgyx/hergis`。更新前配置、案件和账号文件及源码快照位于 `/root/hergis-memory-update.coPUkY`；旧 release 保留用于回滚。
+
+新增 `hergis-memory.service`，运行 PowerContext 1.6.3，仅监听 `127.0.0.1:18083`。SQLite 位于 `/var/lib/hergis-memory/runtime.db`，目录0700、数据库0600；配置在 `/etc/hergis/powercontext.env`。后端的 `SHIELDAGENT_MEMORY_URL` 已启用；记忆服务无生成模型或 Embedding 配置。
+
+普通咨询补入带原消息来源的早期关键原话，保留最新更正和简短回答的提问语境；旧案件在下次普通咨询时补建。具体提取、召回上限和停用方法见 `docs/CASE_MEMORY.md`。
+
+已通过后端全量测试、竞态检测、真实 SQLite 跨进程恢复，以及合成350轮历史的首轮信息保留用例。真实模型验收以合成40轮历史后回忆金额和城市、加入更正再合成40轮历史后采用新信息，合计每次验收两次真实模型调用。服务器使用隔离数据完成账号登录、咨询、消息保存和记忆写入验证后切换；三个线上服务正常，`/healthz` 的 `memory_configured` 为true。

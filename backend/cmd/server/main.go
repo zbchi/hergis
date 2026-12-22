@@ -12,6 +12,7 @@ import (
 	"github.com/joho/godotenv"
 
 	"shieldagent/backend/internal/auth"
+	"shieldagent/backend/internal/casememory"
 	"shieldagent/backend/internal/cases"
 	"shieldagent/backend/internal/config"
 	"shieldagent/backend/internal/groq"
@@ -52,6 +53,7 @@ func main() {
 		log.Fatalf("initialize local knowledge: %v", err)
 	}
 	server := httpapi.NewLocalServer(riskModel, cfg.CORSAllowOrigin, caseStore, transcriber, index)
+	server.SetCaseMemory(casememory.NewClient(cfg.MemoryURL, cfg.MemoryToken))
 	accounts, err := auth.NewStore(cfg.DataDir)
 	if err != nil {
 		log.Fatal("initialize account store failed; check account data and directory permissions")
@@ -69,6 +71,7 @@ func main() {
 	log.Printf("Speech recognition configured: %t", transcriber.Configured())
 	log.Printf("Vision model configured: %t", visionModel.Configured())
 	log.Printf("Backend risk text model configured: %t", riskModel.Configured())
+	log.Printf("Case memory configured: %t", cfg.MemoryURL != "")
 	if err := http.ListenAndServe(cfg.Addr, server.Handler()); err != nil {
 		log.Fatal(err)
 	}

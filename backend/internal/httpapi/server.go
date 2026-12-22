@@ -16,11 +16,13 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"unicode"
 
 	"shieldagent/backend/internal/agentarts"
 	"shieldagent/backend/internal/auth"
+	"shieldagent/backend/internal/casememory"
 	"shieldagent/backend/internal/cases"
 	"shieldagent/backend/internal/groq"
 	"shieldagent/backend/internal/knowledge"
@@ -58,6 +60,8 @@ type Server struct {
 	multiAgentMode  bool
 	localRuntime    bool
 	knowledge       *knowledge.Index
+	caseMemory      *casememory.Client
+	caseTurns       [64]sync.Mutex
 }
 
 type chatRequest struct {
@@ -252,6 +256,7 @@ func (s *Server) health(w http.ResponseWriter, _ *http.Request) {
 			"knowledge_documents":          s.knowledge.Len(),
 			"audio_configured":             s.transcriber != nil && s.transcriber.Configured(),
 			"evidence_analysis_configured": s.analyzer != nil && s.analyzer.Configured(),
+			"memory_configured":            s.caseMemory.Enabled(),
 		})
 		return
 	}
@@ -773,6 +778,10 @@ func (s *Server) createMessage(w http.ResponseWriter, r *http.Request) {
 	// Case conversations must not share AgentArts context. The client value is
 	// accepted for compatibility, but the backend always binds the call to this case.
 	sessionID := caseSessionID(caseID)
+	// Keep a case's user turn, memory checkpoint and assistant response in one
+	// order, including requests sent simultaneously from two browser tabs.
+	unlock := s.lockCaseConversation(caseID)
+	defer unlock()
 
 	userMessage, err := s.caseStore.AddMessageWithEvidence(caseID, "user", input.Message, input.EvidenceIDs)
 	if errors.Is(err, cases.ErrEvidenceNotFound) {

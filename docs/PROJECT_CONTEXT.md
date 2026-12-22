@@ -75,6 +75,7 @@ Go HTTP API（backend/internal/httpapi）
 | `backend/internal/httpapi/local_agent.go` | 本地运行时装配 | 五类任务分派 |
 | `backend/internal/httpapi/agent_task_*.go` | 风险、止损、证据、知识、报告任务 | 任务输入/输出校验 |
 | `backend/internal/cases` | 案件领域模型与存储 | JSON 与 MySQL 两套实现 |
+| `backend/internal/casememory` / `httpapi/case_memory.go` | 本案长期记忆的持久化、原话摘录与召回 | PowerContext HTTP + 本地 SQLite，配置和上限见 `docs/CASE_MEMORY.md` |
 | `backend/internal/auth` | 账号、密码派生、会话 | PBKDF2-HMAC-SHA256，60 万轮 |
 | `backend/internal/textmodel` | OpenAI 兼容文本/视觉客户端 | 图片以 base64 `image_url` 发送 |
 | `backend/internal/groq` | 语音转写客户端 | 同时兼容 Whisper multipart 与 DeepSeek ASR |
@@ -126,7 +127,7 @@ Go HTTP API（backend/internal/httpapi）
 
 | 任务 | 输入 | 处理 |
 | --- | --- | --- |
-| 风险研判 | 用户描述、最近对话、历史问题、材料摘录、公共资料 | 文本模型输出结构化 JSON，后端校验 |
+| 风险研判 | 用户描述、最近对话、案件长期记忆、历史问题、材料摘录、公共资料 | 文本模型输出结构化 JSON，后端校验 |
 | 紧急止损 | 转账、验证码、远程控制等信号 | 后端规则优先，不等待模型 |
 | 证据整理 | 本案材料、解析文字 | 汇总材料并标注待核实 |
 | 知识查询 | 本地关键词检索结果 | 摘要公共资料；无模型时返回摘录 |
